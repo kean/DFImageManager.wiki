@@ -1,22 +1,24 @@
 # What is preheating
 
-**Preheating** is one of the most efficient ways to improve user experience for apps that display collections of images. Preheating is a way to anticipate user actions and fetch images that might soon appear on the display and store them in persistent and/or memory caches. 
+**Preheating** is one of the most efficient ways to improve user experience in apps that display collections of images. Preheating is a way to anticipate user actions and fetch images that might soon appear on the display. Fetched items are stored in persistent and/or memory caches. 
 
-In order to efficiently preheat images the application should be able to:
+In order to efficiently preheat images the application should:
  1. Determine which images to preheat and when to stop preheating them
  2. Manage preheat operations priorities so that they do not interfere with images on the screen
  3. Reuse existing operations whenever possible
- 4. Carefully manage system resources to keep as many images in caches as possible while preventing memory warnings
+ 4. Carefully manage system resources to keep as many images in caches as possible
 
 Fortunately, `DFImageManager` provides everything to do just that.
 
 # Preheating and collection views
 
-The most common way to display collections of images in iOS is a `UICollectionView` with a `UICollectionViewFlowLayout`. The first step of preheating is to determine which images to preheat and when to stop preheating them. That's where `DFCollectionViewPreheatingController` comes into play.
+The most common way to display collections of images in iOS is a `UICollectionView` with a `UICollectionViewFlowLayout`. The first step is to determine which images in a collection view to preheat and when to stop preheating them. That's where `DFCollectionViewPreheatingController` comes into play.
 
-Collection view has a viewport (portion of the content that is visible on the screen) and two scroll directions (vertical and horizontal). In order to determine which images to preheat the `DFCollectionViewPreheatingController` calculates a preheat window (`CGRect`) which is marginally larger then the viewport. It then uses collection view layout to determine index paths for items in the preheat window. Preheat window gets updated when there is a significant change in a content offset. Whenever preheat window changes the preheating controller's delegate receives two arrays of index paths for items that were added and removed from preheat window.
+Collection view has a viewport (portion of the content that is visible on the screen) and two scroll directions (vertical and horizontal). In order to determine which images to preheat the `DFCollectionViewPreheatingController` calculates a preheat window (`CGRect`) which is marginally larger than the viewport. It then asks collection view layout for the index paths of items in the preheat window and tells the delegate about those items. Preheating controller supports both scroll directions.
 
+<img src="https://raw.githubusercontent.com/kean/DFImageManager/master/Wiki/Resources/preheat_window.png" width="200">
 
+Preheat window gets updated when the user scrolls the content. Its only necessary to update preheat window if there the change in content offset is significant enough. Whenever preheat window changes the preheat controller tells its delegate about the change and provides two arrays of index paths (for items that were added and removed from preheat window). The delegate is supposed to start preheating images for items at added index paths and stop preheating images for removed items.
 
 # Preheating in `DFImageManager`
 
