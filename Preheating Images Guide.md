@@ -10,13 +10,13 @@ In order to efficiently preheat images the application should be able to:
 
 Fortunately, `DFImageManager` provides everything to do just that.
 
-# Preheating for collection views
+# Preheating and collection views
 
-The most common way to display collections of images in iOS is a `UICollectionView` with a `UICollectionViewFlowLayout` or it's subclasses. The first step of preheating is to determine which images to preheat and when to stop preheating them. That's where `DFCollectionViewPreheatingController` comes into play.
+The most common way to display collections of images in iOS is a `UICollectionView` with a `UICollectionViewFlowLayout`. The first step of preheating is to determine which images to preheat and when to stop preheating them. That's where `DFCollectionViewPreheatingController` comes into play.
 
-Collection view has a viewport (portion of the content that is visible on the screen) and two scroll directions (vertical and horizontal). In order to determine which images to preheat the `DFCollectionViewPreheatingController` calculates a preheat window (`CGRect`) 
+Collection view has a viewport (portion of the content that is visible on the screen) and two scroll directions (vertical and horizontal). In order to determine which images to preheat the `DFCollectionViewPreheatingController` calculates a preheat window (`CGRect`) which is marginally larger then the viewport. It then uses collection view layout to determine index paths for items in the preheat window. Preheat window gets updated when there is a significant change in a content offset. Whenever preheat window changes the preheating controller's delegate receives two arrays of index paths for items that were added and removed from preheat window.
 
-// TODO: Complete page!
+
 
 # Preheating in `DFImageManager`
 
