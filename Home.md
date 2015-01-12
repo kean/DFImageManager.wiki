@@ -2,4 +2,4 @@ Welcome to the **DFImageManager Wiki** which contains guides and additional deve
 
 ## Guides
 
-* [Images Preheating Guide](https://github.com/kean/DFImageManager/wiki/Images-Preheating-Guide)
+* [Image Preheating Guide](https://github.com/kean/DFImageManager/wiki/Image-Preheating-Guide)
