@@ -2,7 +2,7 @@ Caching is crucial in mobile environment. It's hard to implement it properly, es
 * There should be means of both in-memory and persistent caching.
 * Memory cache should be able to hold as much data as possible while preventing memory warnings (and most certainly crashes).
 * There should be a memory cache that stores decompressed images.
-* Cache should support revalidation mechanisms. Most notably it should support caching in HTTP.
+* Cache should support revalidation mechanisms. Most notably it should support [caching in HTTP](https://tools.ietf.org/html/rfc7234).
 * User should have a fine grained control over revalidation mechanisms.
 * User should be able to retrieve images from memory/disk cache without network access and without waiting for other network operations (which could be an issue in many popular libraries). It is crucial when revalidation mechanisms do not apply.
 * User should have an easy way to retrieve cached image, display it and then immediately revalidate it with a server.
