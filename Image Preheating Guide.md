@@ -1,12 +1,13 @@
 # What is preheating
 
-**Preheating** is one of the most efficient ways to improve user experience in apps that display collections of images. Preheating is a way to anticipate user actions and fetch images that might soon appear on the display. Fetched items are stored in persistent and/or memory caches. 
+**Preheating** is one of the most efficient ways to improve user experience in applications that display collections of images. Preheating is a way to anticipate user actions and fetch images that might soon appear on the display. Fetched items are stored in persistent and/or memory caches. 
 
-In order to efficiently preheat images the application should:
+Efficient image preheating implementation should:
  1. Determine which images to preheat and when to stop preheating them
- 2. Manage preheat operations priorities so that they do not interfere with operations for images on the screen
+ 2. Guarantee that preheat requests do not interfere with normal (non-preheating) requests
  3. Reuse existing operations whenever possible
- 4. Carefully manage system resources to keep as many images in caches as possible
+ 4. Implement caching properly
+ 5. Carefully manage system resources
 
 Fortunately, `DFImageManager` provides everything to do just that.
 
@@ -22,20 +23,30 @@ Preheat window gets updated when the user scrolls the content. Its only necessar
 
 # Preheating in `DFImageManager`
 
-`<DFImageManager>` protocol provides a set of self-explanatory methods for image preheating:
+`<DFCoreImageManager>` protocol provides a set of self-explanatory methods for image preheating:
 ```objective-c
 - (void)startPreheatingImagesForRequests:(NSArray /* DFImageRequest */ *)requests;
 - (void)stopPreheatingImagesForRequests:(NSArray /* DFImageRequest */ *)requests;
 - (void)stopPreheatingImageForAllRequests;
 ```
 
-When the application starts preheating images the image manager creates and runs low-priority operations which can be reused later when the application explicitly requests those images. The application is responsible for providing the same requests when preheating and when actually requesting the images or else the preheating might be either partially effective or not effective at all.
+As an alternative there is a set of convenience methods in `<DFConvenienceImageManager>` protocol:
+```objective-c
+- (void)startPreheatingImageForAssets:(NSArray /* id<DFImageAsset> */ *)assets targetSize:(CGSize)targetSize contentMode:(DFImageContentMode)contentMode options:(DFImageRequestOptions *)options;
+- (void)stopPreheatingImagesForAssets:(NSArray /* id<DFImageAsset> */ *)assets targetSize:(CGSize)targetSize contentMode:(DFImageContentMode)contentMode options:(DFImageRequestOptions *)options;
+```
 
-Cache implementation is crucial for preheating. In order to manage caches effectively 'DFImageManager' embodies two separate cache layers. The first cache layer is a common in-memory cache for decompressed, resized, cropped (and whatever the application demands) images. The second cache layer is a persistent and/or in-memory cache used by specific image fetchers - like NSURLCache for `DFURLImageFetcher`. The goal of preheating is to effectively warm-up those caches.
+When the application starts preheating requests the image manager begins to fetch images, which are then processed and stored in caches. At any time during preheating and afterwards, the application can call `-requestImageForRequest:completion:` (or its "convenience" counterpart) and retrieve the image as soon as it is becomes available. The application is responsible to provide the same requests when preheating and when actually requesting the images or else the preheating might be either partially effective or not effective at all.
+
+`DFImageManager` does its best to gurantee that preheating requests never interfere with normal (non-preheating) requests preheating. Preheating requests don't start executing until there are remaining non-preheating requests. There is also a limit of concurrent preheating requests (while number of non-preheating concurrent requests is limited only by the `<DFURLFetcher>` implementation). 
+
+`DFImageManager` incorporates a lot of other features that make preheating better. For instance, there is a certain (very small) delay when the manager runs out of non-preheating requests and starts executing preheating requests. Given that fact, clients don't need to worry about the order in which they start their requests (preheating or not), which comes really handy when you, for example, reload collection view's data and start preheating and requesting multiple images at the same time.
+
+Cache implementation is also crucial for preheating. `DFImageManager` does its best to implement image caching properly. For more info about caching in `DFImageManager` read [Image Caching Guide](https://github.com/kean/DFImageManager/wiki/Image-Caching-Guide).
 
 # Preheating example
 
-Here is an example of how you might implement preheating in you application using `DFImageManager`. There is more to preheating that's described in this guide so make sure to read the documentation.
+Here is an example of how you might implement preheating in you application using `DFImageManager` and `DFCollectionViewPreheatingController` (which can be used separately as well). There is more to preheating that's described in this guide so make sure to read the documentation.
 
 ```objective-c
 @interface YourViewController () <DFCollectionViewPreheatingControllerDelegate>
