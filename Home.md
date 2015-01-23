@@ -4,3 +4,4 @@ Welcome to the **DFImageManager Wiki** which contains guides and additional deve
 
 * [Image Caching Guide](https://github.com/kean/DFImageManager/wiki/Image-Caching-Guide)
 * [Image Preheating Guide](https://github.com/kean/DFImageManager/wiki/Image-Preheating-Guide)
+* [Extending Image Manager Guide](https://github.com/kean/DFImageManager/wiki/Extending-Image-Manager-Guide)
