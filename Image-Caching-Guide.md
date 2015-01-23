@@ -1,4 +1,4 @@
-Caching is crucial in mobile environment. Many third-party libraries try to reinvent caching. `DFImageManager` is different because instead of reinventing a caching methodology it relies on HTTP cache as defined in [HTTP specification](https://tools.ietf.org/html/rfc7234) and an excellent caching implementation provided by Foundation URL Loading System (`NSURLCache`).
+Caching is crucial in mobile environment. Many third-party libraries are trying to reinvent caching. `DFImageManager` is different because instead of reinventing a caching methodology it relies on HTTP cache as defined in [HTTP specification](https://tools.ietf.org/html/rfc7234) and an excellent caching implementation provided by Foundation URL Loading System. If you are trying to implement your own HTTP caching methodology you are probably doing it wrong.
 
 # Image caching and `NSURLCache`
 
@@ -53,3 +53,4 @@ The downside of a separate memory cache is that it doesn't have revalidation mec
 # References
 1. [RFC 7234. HTTP/1.1 Caching](https://tools.ietf.org/html/rfc7234)
 2. [URL Loading System Programming Guide. Understanding cache control.](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/URLLoadingSystem/Concepts/CachePolicies.html#//apple_ref/doc/uid/20001843-BAJEAIEE)
+3. Beginners HTTP caching [guide #1](http://betterexplained.com/articles/how-to-optimize-your-site-with-http-caching/) and beginners HTTP caching [guide #2](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/http-caching?hl=en).
