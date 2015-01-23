@@ -8,7 +8,18 @@ Caching is crucial in mobile environment. Many third-party libraries try to rein
 * `NSURLCache` and `NSCachedURLResponse` are used automatically by URL loading system including `NSURLSession` and `NSURLProtocol`.
 * `NSURLProtocol` subclasses implement protocol cache policies.
 
-`NRURLCache` is perfect for storing original responses provided by the server. The downside is that its in-memory cache is not particularly useful because it stores NSCachedURLResponse and we need to have a memory cache somewhere that stores decompressed images that are prepared for immediate display. We also might want to create different versions of originally received images by resizing them (and adjusting them if other ways). Those processed images should be stores in memory cache too.
+According to the Apple documentation, as a rule, responses are cached only when all of the following are true:
+- The request is for an HTTP or HTTPS URL (or your own custom networking protocol that supports caching).
+- The request was successful (with a status code in the 200–299 range).
+- The provided response came from the server, rather than out of the cache.
+- The session configuration’s cache policy allows caching.
+- The provided `NSURLRequest` object's cache policy (if applicable) allows caching.
+- The cache-related headers in the server’s response (if present) allow caching.
+- The response size is small enough to reasonably fit within the cache. (For example, if you provide a disk cache, the response must be no larger than about 5% of the disk cache size.)
+
+Make sure to follow those rules!
+
+The downside of `NSURLCache` is that its in-memory cache is not very useful because it stores instances of `NSCachedURLResponse` class and we need to have a memory cache somewhere that stores decompressed images that are prepared for immediate display. We also might want to create different versions of originally received images by resizing them (and adjusting them if other ways). Those processed images should be stores in memory cache too.
 
 # Image caching and `NSCache`
 
