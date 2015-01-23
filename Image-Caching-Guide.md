@@ -8,7 +8,7 @@ Caching is crucial in mobile environment. Many third-party libraries try to rein
 * `NSURLCache` and `NSCachedURLResponse` are used automatically by URL loading system including `NSURLSession` and `NSURLProtocol`.
 * `NSURLProtocol` subclasses implement protocol cache policies.
 
-According to the Apple documentation, as a rule, responses are cached only when all of the following are true:
+According to the [Apple documentation](https://developer.apple.com/library/ios/documentation/Foundation/Reference/NSURLSessionDataDelegate_protocol/index.html#//apple_ref/occ/intfm/NSURLSessionDataDelegate/URLSession:dataTask:willCacheResponse:completionHandler:), as a rule, responses are cached only when all of the following are true:
 - The request is for an HTTP or HTTPS URL (or your own custom networking protocol that supports caching).
 - The request was successful (with a status code in the 200–299 range).
 - The provided response came from the server, rather than out of the cache.
