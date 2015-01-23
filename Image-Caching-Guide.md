@@ -1,12 +1,12 @@
-Caching is crucial in mobile environment. Many third-party libraries try to reinvent caching. `DFImageManager` is different because instead of reinventing a caching methodology it relies on HTTP cache as defined in [HTTP specification](https://tools.ietf.org/html/rfc7234) and caching implementation provided by `Foundation` URL Loading System (`NSURLCache`).
+Caching is crucial in mobile environment. Many third-party libraries try to reinvent caching. `DFImageManager` is different because instead of reinventing a caching methodology it relies on HTTP cache as defined in [HTTP specification](https://tools.ietf.org/html/rfc7234) and an excellent caching implementation provided by Foundation URL Loading System (`NSURLCache`).
 
 # Image caching and `NSURLCache`
 
 "The NSURLCache class implements the caching of responses to URL load requests by mapping NSURLRequest objects to NSCachedURLResponse objects. It provides a composite in-memory and on-disk cache." NSURLCache fits perfectly in URL loading system and our requirements:
-* It has a persistent storage that is managed by the system.
-* It stores `NSURLResponse` alongside with data which means that is has all the information required by protocol cache policy.
-* `NSURLCache` and `NSCachedURLResponse` are used automatically by URL loading system including `NSURLSession` and `NSURLProtocol`.
-* `NSURLProtocol` subclasses implement protocol cache policies.
+* It has a persistent storage that is managed by the system
+* It stores metadata (`NSURLResponse`) alongside response data
+* `NSURLCache` is used automatically by URL loading system, including `NSURLSession` family of classes and `NSURLProtocol` subclasses that implement specific protocol cache policies
+* `NSURLSession` handles revalidation transparently by (for HTTP) returning cached data and response with an original status code (users never see the status code 304 - not modified, it's handled transparently by the session). 
 
 According to the [Apple documentation](https://developer.apple.com/library/ios/documentation/Foundation/Reference/NSURLSessionDataDelegate_protocol/index.html#//apple_ref/occ/intfm/NSURLSessionDataDelegate/URLSession:dataTask:willCacheResponse:completionHandler:), as a rule, responses are cached only when all of the following are true:
 - The request is for an HTTP or HTTPS URL (or your own custom networking protocol that supports caching).
