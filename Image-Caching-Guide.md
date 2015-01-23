@@ -2,11 +2,11 @@ Caching is crucial in mobile environment. Many third-party libraries are trying 
 
 # Image caching and `NSURLCache`
 
-"The NSURLCache class implements the caching of responses to URL load requests by mapping NSURLRequest objects to NSCachedURLResponse objects. It provides a composite in-memory and on-disk cache." NSURLCache fits perfectly in URL loading system and our requirements:
+_The NSURLCache class implements the caching of responses to URL load requests by mapping NSURLRequest objects to NSCachedURLResponse objects. It provides a composite in-memory and on-disk cache._ NSURLCache fits perfectly in URL loading system and has everything for a proper caching:
 * It has a persistent storage that is managed by the system
 * It stores metadata (`NSURLResponse`) alongside response data
-* `NSURLCache` is used automatically by URL loading system, including `NSURLSession` family of classes and `NSURLProtocol` subclasses that implement specific protocol cache policies
-* `NSURLSession` handles revalidation transparently by (for HTTP) returning cached data and response with an original status code (users never see the status code 304 - not modified, it's handled transparently by the session). 
+* `NSURLCache` is used automatically by URL loading system, including `NSURLSession` family of classes and `NSURLProtocol` subclasses that implement protocol-specific cache policies, including HTTP caching
+* `NSURLSession` handles revalidation transparently by returning (for HTTP) cached data and response with an original status code (users never see the status code 304 - not modified, it's handled transparently by the session). 
 
 According to the [Apple documentation](https://developer.apple.com/library/ios/documentation/Foundation/Reference/NSURLSessionDataDelegate_protocol/index.html#//apple_ref/occ/intfm/NSURLSessionDataDelegate/URLSession:dataTask:willCacheResponse:completionHandler:), as a rule, responses are cached only when all of the following are true:
 - The request is for an HTTP or HTTPS URL (or your own custom networking protocol that supports caching).
@@ -48,7 +48,7 @@ The downside of a separate memory cache is that it doesn't have revalidation mec
 
 `NSURLSession` is a huge improvement for the Foundation URL loading system. It's main advantages over 'NSURLConnection` considering image fetching/caching are:
 * The ability to provide per session cache, cache policy, request options and other parameters rather than sharing them across the app.
-* The application no longer have to provide its own way of limiting a number of concurrent connections. You can now simply set `HTTPMaximumConnectionsPerHost` property of the `NSURLSessionConfiguration`. The `HTTPMaximumConnectionsPerHost` property only limits the number of HTTP connections and not number of concurrent session tasks (`NSURLSessionTask`). Given that, if there is a cached response in `NSURLCache` and the protocol cache policy states that it can be served to the application without validation it would be served immediately, no matter how many HTTP connections are opened to the server.
+* The application no longer have to provide its own way of limiting a number of concurrent connections. You can now simply set `HTTPMaximumConnectionsPerHost` property of the `NSURLSessionConfiguration`. The `HTTPMaximumConnectionsPerHost` property only limits the number of HTTP connections and not the number of concurrent session tasks (`NSURLSessionTask`). Given that, if there is a cached response in `NSURLCache` and the protocol cache policy states that it can be served to the application without validation it would be served immediately, no matter how many HTTP connections are opened to the server.
 
 # References
 1. [RFC 7234. HTTP/1.1 Caching](https://tools.ietf.org/html/rfc7234)
