@@ -29,13 +29,13 @@ DFImageRequest *requestForCachedImage = [[DFImageRequest alloc] initWithResource
     options;
 })];
    
-DFImageRequest *requestForcingImageRevalidation = [[DFImageRequest alloc] initWithResource:avatarURL targetSize:targetSize contentMode:DFImageContentModeAspectFill options:({
+DFImageRequest *requestForcingRevalidation = [[DFImageRequest alloc] initWithResource:avatarURL targetSize:targetSize contentMode:DFImageContentModeAspectFill options:({
     DFURLImageRequestOptions *options = [DFURLImageRequestOptions new];
     options.cachePolicy = NSURLRequestReloadIgnoringLocalCacheData;
     options;
 })];
    
-DFCompositeImageRequest *compositeRequest = [DFCompositeImageRequest requestImageForRequests:@[ requestForCachedImage, requestForcingImageRevalidation ] handler:^(UIImage *image, NSDictionary *info, DFImageRequest *request) {
+DFCompositeImageRequest *compositeRequest = [DFCompositeImageRequest requestImageForRequests:@[ requestForCachedImage, requestForcingRevalidation ] handler:^(UIImage *image, NSDictionary *info, DFImageRequest *request) {
     weakSelf.image = image;
 }];
 ```
