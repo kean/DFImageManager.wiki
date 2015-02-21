@@ -7,3 +7,39 @@ Preliminary: [Image Caching Guide](https://github.com/kean/DFImageManager/wiki/I
 `NSCache` doesn't remove cached objects until the cache is either full or the application enters background. It is possible that the cached object will stay in cache for a very long period of time. However, `DFImageManager` doesn't use just `NSCache` for in-memory caching - it uses `DFImageCache` that adds additional functionality to `NSCache`. One of the `DFImageCache` features is the time-based cached objects expiration. You can set the `expirationAge` property of the `DFImageRequestOptions` to specify the amount of time to elapse before memory-cached images associated with a request are considered to have expired. For example, you might want to revalidate user avatars very frequently, but don't revalidate some static resources at all.
 
 Another thing you can do is remove all cached objects from the memory cache when the user leaves the current screen. That makes all the sense in many situations, chances are those images are not going to be needed on the other screens anyway.
+
+# Custom revalidation using `DFCompositeImageRequest`
+
+Here is an example of how you may use `DFCompositeImageRequest` to display cached image ignoring HTTP cache control and then immediately revalidate the image. You might use this behavior for displaying user avatars, for instance.
+
+```objective-c
+UIImageView *__weak weakSelf = self;
+   
+CGSize targetSize = ({
+    CGSize size = self.bounds.size;
+    CGFloat scale = [UIScreen mainScreen].scale;
+    CGSizeMake(size.width * scale, size.height * scale);
+});
+   
+NSURL *avatarURL = [NSURL URLWithString:@"http://...];
+   
+DFImageRequest *requestForCachedImage = [[DFImageRequest alloc] initWithResource:avatarURL targetSize:targetSize contentMode:DFImageContentModeAspectFill options:({
+    DFURLImageRequestOptions *options = [DFURLImageRequestOptions new];
+    options.cachePolicy = NSURLRequestReturnCacheDataDontLoad;
+    options;
+})];
+   
+DFImageRequest *requestForcingImageRevalidation = [[DFImageRequest alloc] initWithResource:avatarURL targetSize:targetSize contentMode:DFImageContentModeAspectFill options:({
+    DFURLImageRequestOptions *options = [DFURLImageRequestOptions new];
+    options.cachePolicy = NSURLRequestReloadIgnoringLocalCacheData;
+    options;
+})];
+   
+DFCompositeImageRequest *compositeRequest = [DFCompositeImageRequest requestImageForRequests:@[ requestForCachedImage, requestForcingImageRevalidation ] handler:^(UIImage *image, NSDictionary *info, DFImageRequest *request) {
+    weakSelf.image = image;
+}];
+```
+
+This behavior also works perfectly with `DFImageCache` expiration mechanism which prevents too frequent image revalidation.
+
+For more info on `DFCompositeImageRequest` and especially the way its completion handler works see `DFCompositeImageRequest` documentation.
