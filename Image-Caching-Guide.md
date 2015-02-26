@@ -40,9 +40,9 @@ NSUInteger bytesPerPixel = CGImageGetBitsPerPixel(imageRef) / 8;
 NSUInteger cost = CGImageGetWidth(imageRef) * CGImageGetHeight(imageRef) * bytesPerPixel;
 ```
 
-This configuration will provide arguably the best `NSCache` performance. Memory cache will hold a lot of images while still being under the certain limit. However, it's hard to control the amount of memory usage in the other parts of your application. So, in case the application receives a memory warning it should immediately dispose of all the decompressed images.
+This configuration will provide arguably the best `NSCache` performance. Memory cache will hold a lot of images while still being under the certain limit. However, it's hard to control the amount of memory usage in other parts of your application. So, when you receive a memory warning you should immediately dispose of all the decompressed images.
 
-The downside of a separate memory cache is that it doesn't have revalidation mechanisms. It's fine for most use cases because `NSCache` evicts objects very frequently. Apart from cost-based eviction policy `NSCache` also automatically removes all objects when the application enters background. For more info on how `DFImageManager` controls memory cache revalidation see [an advanced guide](https://github.com/kean/DFImageManager/wiki/Advanced-Image-Caching-Guide#memory-cache-revalidation).
+The downside of a separate memory cache is that it doesn't have revalidation mechanisms. It's fine for most use cases, because `NSCache` evicts objects very frequently. Apart from cost-based eviction policy `NSCache` will also automatically remove all the cached objects when the application enters background. For more info on how [DFImageManager](https://github.com/kean/DFImageManager) controls memory cache revalidation see [an advanced guide](https://github.com/kean/DFImageManager/wiki/Advanced-Image-Caching-Guide#memory-cache-revalidation).
 
 # Image caching and `NSURLSession`
 
