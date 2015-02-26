@@ -23,26 +23,26 @@ The downside of `NSURLCache` is that its in-memory cache is not very useful beca
 
 # Image caching and `NSCache`
 
-`NSCache` is a in-memory cache that is perfect for storing decompressed images.
+`NSCache` is a `Foundation` class that provides in-memory caching. It is perfect for storing decompressed images.
 
-Starting iOS 7 NSCache no longer auto-remove objects that is stores. Users need to make sure that you use reasonable total cost limit or count limit, or else NSCache won't be able to evict memory properly.
+Starting with iOS 7 `NSCache` will no longer automatically remove cached objects, until you explicitly set either it's `totalCostLimit` or `countLimit`. If you choose to use total cost limit you should also provide a reasonable cost with which to associate the cached objects, or else `NSCache` won't be able to evict memory properly.
 
-We need to store `UIImage` objects into `NSCache`. The obvious cost is the size of the object in bytes. The total cost limit may be computed as a proportion of the available memory.
+The obvious total cost limit is the number of bytes in RAM. The total cost limit may be computed as a proportion of the available RAM.
 ```objective-c
 NSProcessInfo *info = [NSProcessInfo processInfo];
 CGFloat ratio = info.physicalMemory <= (1024 * 1024 * 512 /* 512 Mb */) ? 0.12 : 0.20;
 NSUInteger totalCostLimit = (NSUInteger)MAX(1024 * 1024 * 50 /* 50 Mb */, info.physicalMemory * ratio);
 ```
-The next step is to compute the cost of the `UIImage` object. Most of the space taken by `UIImage` is of course an image bitmap. The cost of the image may be computed as a bitmap size.
+However, it's hard to compute the actual cost for the `UIImage` object.  Most of the space taken by `UIImage` is a bitmap. So the cost can be computed as a size of a bitmap:
 ```objective-c
 CGImageRef imageRef = image.CGImage;
 NSUInteger bytesPerPixel = CGImageGetBitsPerPixel(imageRef) / 8;
-NSUInteger cost = (CGImageGetWidth(imageRef) * CGImageGetHeight(imageRef) * bytesPerPixel);
+NSUInteger cost = CGImageGetWidth(imageRef) * CGImageGetHeight(imageRef) * bytesPerPixel;
 ```
 
-This configuration will provide arguably the best `NSCache` performance. Memory cache will be able to store a lot of images while still being under the memory limit. However, you can't control the amount of memory usage in the other parts of your application. So in case the application receives a memory warning it should immediately dispose all the decompressed images which are easily reconstructable.
+This configuration will provide arguably the best `NSCache` performance. Memory cache will hold a lot of images while still being under the certain limit. However, it's hard to control the amount of memory usage in the other parts of your application. So, in case the application receives a memory warning it should immediately dispose of all the decompressed images.
 
-The downside of a separate memory cache is that it doesn't have revalidation mechanisms. It's fine for most use cases because `NSCache` evicts objects very frequently. Apart from cost-based eviction policy `NSCache` also automatically removes all objects when the application enters background.
+The downside of a separate memory cache is that it doesn't have revalidation mechanisms. It's fine for most use cases because `NSCache` evicts objects very frequently. Apart from cost-based eviction policy `NSCache` also automatically removes all objects when the application enters background. For more info on how `DFImageManager` controls memory cache revalidation see [an advanced guide](https://github.com/kean/DFImageManager/wiki/Advanced-Image-Caching-Guide#memory-cache-revalidation).
 
 # Image caching and `NSURLSession`
 
