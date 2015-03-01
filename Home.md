@@ -1,6 +1,6 @@
 Welcome to the **DFImageManager Wiki** which contains guides and additional development information that is not covered by the code-related documentation.
 
-## Documentation
+## Getting Started
 
 * [API Documentation](http://cocoadocs.org/docsets/DFImageManager/)
 
