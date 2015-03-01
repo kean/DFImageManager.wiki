@@ -1,5 +1,9 @@
 Welcome to the **DFImageManager Wiki** which contains guides and additional development information that is not covered by the code-related documentation.
 
+## Documentation
+
+* [API Documentation](http://cocoadocs.org/docsets/DFImageManager/)
+
 ## Guides
 
 * [Image Caching Guide](https://github.com/kean/DFImageManager/wiki/Image-Caching-Guide)
