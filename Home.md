@@ -14,3 +14,4 @@ Welcome to the **DFImageManager Wiki** which contains guides and additional deve
 ## Support
 
 * [Troubleshooting](https://github.com/kean/DFImageManager/wiki/Troubleshooting)
+* [Changelog](https://github.com/kean/DFImageManager/releases)
