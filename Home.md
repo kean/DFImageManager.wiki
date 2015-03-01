@@ -7,6 +7,6 @@ Welcome to the **DFImageManager Wiki** which contains guides and additional deve
 * [Extending Image Manager Guide](https://github.com/kean/DFImageManager/wiki/Extending-Image-Manager-Guide)
 * [Image Preheating Guide](https://github.com/kean/DFImageManager/wiki/Image-Preheating-Guide)
 
-## Troubleshooting
+## Support
 
 * [Troubleshooting](https://github.com/kean/DFImageManager/wiki/Troubleshooting)
