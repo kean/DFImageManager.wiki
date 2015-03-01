@@ -1,4 +1,4 @@
-**I implemented custom image fetcher (`DFImageFetching`) but `DFImageManager` doesn't reuse existing operations/can't lookup image in memory cache.**
+**I implemented custom image fetcher (`DFImageFetching`) but `DFImageManager` doesn't reuse existing operations and/or can't lookup image in memory cache.**
 
 1. Verify that `isRequestFetchEquivalent:toRequest' method is implemented correctly (required for reusing fetching operations)
 2. Verify that `isRequestCacheEquivalent:toRequest' method implementation is valid (required for memory cache lookup)
