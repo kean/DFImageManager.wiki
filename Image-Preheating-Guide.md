@@ -85,6 +85,7 @@ Here is an example of how you might implement preheating in you application usin
     
     NSArray *requestsForRemovedItems = [self _imageRequestsForItemsAtIndexPaths:removedIndexPaths];
     [[DFImageManager sharedManager] stopPreheatingImagesForRequests:requestsForRemovedItems];
+}
 
 - (NSArray /* DFImageRequest */ *)_imageRequestsForItemsAtIndexPaths:(NSArray *)indexPaths {
     return @[ /* Your requests */ ];
