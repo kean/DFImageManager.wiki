@@ -73,9 +73,9 @@ Here is an example of how you might implement preheating in you application usin
     _preheatingController = nil;
 }
 
-#pragma mark - <DFCollectionViewPreheatControllerDelegate>
+#pragma mark - <DFCollectionViewPreheatingControllerDelegate>
 
-- (void)collectionViewPreheatingController:(DFCollectionViewPreheatController *)controller 
+- (void)collectionViewPreheatingController:(DFCollectionViewPreheatingController *)controller 
         didUpdatePreheatRectWithAddedIndexPaths:(NSArray *)addedIndexPaths 
         removedIndexPaths:(NSArray *)removedIndexPaths {
     // All you need to do is to make sure that use the same requests for currently displayed cells,
