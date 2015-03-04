@@ -1,4 +1,4 @@
-# What is preheating
+# What is Preheating
 
 **Preheating** is one of the most effective ways to improve user experience in applications that display collections of images. Preheating is a way to anticipate user actions and fetch images that might soon appear on the display. Fetched items are stored in persistent and/or memory caches. 
 
@@ -11,7 +11,7 @@ Efficient image preheating implementation should:
 
 Fortunately, `DFImageManager` provides everything to do just that.
 
-# Preheating and collection views
+# Preheating and Collection Views
 
 The most common way to display collections of images in iOS is a `UICollectionView` with a `UICollectionViewFlowLayout`. The first step is to determine which images in a collection view to preheat and when to stop preheating them. That's where `DFCollectionViewPreheatController` comes into play.
 
@@ -44,7 +44,7 @@ When the application starts preheating requests the image manager begins to fetc
 
 Cache implementation is also crucial for preheating. `DFImageManager` does its best to implement image caching properly. For more info about caching in `DFImageManager` read [Image Caching Guide](https://github.com/kean/DFImageManager/wiki/Image-Caching-Guide).
 
-# Preheating example
+# Preheating Example
 
 Here is an example of how you might implement preheating in you application using `DFImageManager` and `DFCollectionViewPreheatingController` (which can be used separately as well). There is more to preheating that's described in this guide so make sure to read the documentation.
 
