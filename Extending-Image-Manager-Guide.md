@@ -1,4 +1,4 @@
-# Composing image managers
+# Composing Image Managers
 
 The `DFCompositeImageManager` is a class that allows clients to construct a tree structure from multiple image managers. Each image manager should conform to `DFImageManagingCore` protocol. The `DFCompositeImageManager` also conforms to `DFImageManagingCore` protocol, which lets clients treat individual objects and [compositions](http://en.wikipedia.org/wiki/Composite_pattern) uniformly. The `DFCompositeImageManager` is initialized with an array of image managers, each manager in the array can also be a composite.
 
@@ -20,7 +20,7 @@ id<DFImageManagingCore> composite = [[DFCompositeImageManager alloc] initWithIma
 
 For more info on customizing `DFURLImageFetcher` see [documentation](http://cocoadocs.org/docsets/DFImageManager). There are ways to customize almost everything.
 
-# Adding support for custom URL protocol
+# Adding Support for Custom URL Protocol
 
 The `DFURLImageFetcher` class is built using [Foundation URL Loading System](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/URLLoadingSystem/URLLoadingSystem.html#//apple_ref/doc/uid/10000165-BCICJDHA). The URL loading system natively supports the http, https, file, ftp, and data protocols. It also allows clients to extend the number of the supported protocols and to provide their own implementation of natively supported protocols. This functionality is often used by libraries like [OHHTTPStubs](https://github.com/AliSoftware/OHHTTPStubs) that are designed to stub network requests for your unit tests.
 
