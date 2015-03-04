@@ -1,6 +1,6 @@
 Caching is crucial in mobile environment. Many third-party libraries are trying to reinvent caching. `DFImageManager` is different because instead of reinventing a caching methodology it relies on HTTP cache as defined in [HTTP specification](https://tools.ietf.org/html/rfc7234) and an excellent caching implementation provided by Foundation URL Loading System. If you are trying to implement your own HTTP caching methodology you are probably doing it wrong.
 
-# Image caching and `NSURLCache`
+# Image Caching and `NSURLCache`
 
 _The NSURLCache class implements the caching of responses to URL load requests by mapping NSURLRequest objects to NSCachedURLResponse objects. It provides a composite in-memory and on-disk cache._ NSURLCache fits perfectly in URL loading system and has everything for a proper caching:
 * It has a persistent storage that is managed by the system
@@ -21,7 +21,7 @@ Make sure to follow those rules!
 
 The downside of `NSURLCache` is that its in-memory cache is not very useful because it stores instances of `NSCachedURLResponse` class and we need to have a memory cache somewhere that stores decompressed images that are prepared for immediate display. We also might want to create different versions of originally received images by resizing them (and adjusting them if other ways). Those processed images should be stores in memory cache too.
 
-# Image caching and `NSCache`
+# Image Caching and `NSCache`
 
 `NSCache` is a `Foundation` class that provides in-memory caching. It is perfect for storing decompressed images.
 
@@ -44,7 +44,7 @@ This configuration will provide arguably the best `NSCache` performance. Memory 
 
 The downside of a separate memory cache is that it doesn't have revalidation mechanisms. It's fine for most use cases, because `NSCache` evicts objects very frequently. Apart from cost-based eviction policy `NSCache` will also automatically remove all the cached objects when the application enters background. For more info on how [DFImageManager](https://github.com/kean/DFImageManager) controls memory cache revalidation see [an advanced guide](https://github.com/kean/DFImageManager/wiki/Advanced-Image-Caching-Guide#memory-cache-revalidation).
 
-# Image caching and `NSURLSession`
+# Image Caching and `NSURLSession`
 
 `NSURLSession` is a huge improvement for the Foundation URL loading system. It's main advantages over 'NSURLConnection` considering image fetching/caching are:
 * The ability to provide per session cache, cache policy, request options and other parameters rather than sharing them across the app.
