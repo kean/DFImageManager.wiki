@@ -1,6 +1,6 @@
 Preliminary: [Image Caching Guide](https://github.com/kean/DFImageManager/wiki/Image-Caching-Guide)
 
-# Memory cache revalidation
+# Memory Cache Revalidation
 
 `DFImageManager` has two separate cache storages (as for URL fetching). The first one is `NSURLCache` for on-disk caching which handles revalidation transparently (via `NSURLSession` classes). The second one is `NSCache` memory storage for decompressed images (instances of `UIImage` class). `NSCache` doesn't have any built-in revalidation techniques, however, it automatically removes cached objects when the cache is full and when the application enters background. For most applications that's all the "revalidation" they need, but there might be cases that require a little more control.
 
@@ -8,7 +8,7 @@ Preliminary: [Image Caching Guide](https://github.com/kean/DFImageManager/wiki/I
 
 Another thing you can do is remove all cached objects from the memory cache when the user leaves the current screen. That makes all the sense in many situations, chances are those images are not going to be needed on the other screens anyway.
 
-# Custom revalidation using `DFCompositeImageFetchOperation`
+# Custom Revalidation Using `DFCompositeImageFetchOperation`
 
 Here is an example of how you may use `DFCompositeImageFetchOperation` to display cached image ignoring HTTP cache control and then immediately revalidate the image. You might use this behavior for displaying user avatars, for instance.
 
