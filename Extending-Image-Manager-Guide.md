@@ -1,23 +1,24 @@
-# Using `DFCompositeImageManager`
+# Composing image managers
 
-The `DFCompositeImageManager` is a dynamic dispatcher that constructs a chain of responsibility from multiple image manager. Each image manager added to the composite defines which image requests it can handle. The `DFCompositeImageManager` dispatches image requests starting with the first image manager in a chain. If the image manager can't handle the request it is passes to the next image manager in the chain and so on.
+The `DFCompositeImageManager` is a class that allows clients to construct a tree structure from multiple image managers. Each image manager should conform to `DFImageManagingCore` protocol. The `DFCompositeImageManager` also conforms to `DFImageManagingCore` protocol, which lets clients treat individual objects and [compositions](http://en.wikipedia.org/wiki/Composite_pattern) uniformly. The `DFCompositeImageManager` is initialized with an array of image managers, each manager in the array can also be a composite.
 
-Composite image manager itself conforms to `DFImageManagingCore` protocol and can be added to other composite image managers, constructing a tree structure.
+The tree constructed by `DFCompositeImageManager` is a [tree of responsibility](http://en.wikipedia.org/wiki/Chain-of-responsibility_pattern). Each image manager added to the composite defines which image requests it can handle by implementing `-(BOOL)canHandleRequest:(DFImageRequest *)request` method from `DFImageManagingCore` protocol. The `DFCompositeImageManager` automatically dispatches image requests between manages. It starts with the first manager added to the composite. If the first manager can't handle the request it is passes to the next one and so on.
 
-`DFImageManager` provides a default image manager that contains all built-in fetchers. It's easy to add additional image managers to the default manager "override" existing managers using `DFCompositeImageManager`.
+The `DFImageManager` class provides a default image manager that contains all built in managers: the ones that support `NSURL` fetching, `PHAsset` objects, etc. This default manager is set as a `[DFImageManager sharedManager]`. It's easy for clients to add additional managers to the shared manager. Those manages can either support new image requests, not handled by the framework, or intercept requests handled by existing managers.
 
 Here's an example of how you may add an image manager with a customized `DFURLImageFetcher`:
 
 ```objective-c
 DFURLImageFetcher *URLImageFetcher = /* Create and customize your own URL image fetcher. */
-DFImageManager *URLImageManager = [[DFImageManager alloc] initWithConfiguration:[DFImageManagerConfiguration configurationWithFetcher:URLImageFetcher /* Create configuration */ ]];
+id<DFImageManagingCore> URLImageManager = [[DFImageManager alloc] initWithConfiguration:[DFImageManagerConfiguration configurationWithFetcher:URLImageFetcher /* Create configuration */ ]];
     
 // Construct a chain of image managers with you manager at the beginning
 NSArray *managers = @[ URLImageManager, [DFImageManager sharedManager] ];
-[DFImageManager setSharedManager:[[DFCompositeImageManager alloc] initWithImageManagers:managers]];
+id<DFImageManagingCore> composite = [[DFCompositeImageManager alloc] initWithImageManagers:managers]; 
+[DFImageManager setSharedManager:composite];
 ```
 
-For more info on customizing `DFURLImageFetcher` see documentation. There are ways to customize almost everything.
+For more info on customizing `DFURLImageFetcher` see [documentation](http://cocoadocs.org/docsets/DFImageManager). There are ways to customize almost everything.
 
 # Adding support for custom URL protocol
 
