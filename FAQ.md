@@ -24,4 +24,3 @@ The `DFImageManager` will give you an instance of `DFAnimatedImage : UIImage` cl
 The underlying animated image is an instance of`FLAnimatedImage : NSObject` class that can be used for GIF playback in the `FLAnimatedImageView : UIImageView` object. To start playback set the `animatedImage` property of `FLAnimatedImageView`.
 
 The `DFImageView` class is a subclass of `FLAnimatedImageView` (only when `GIF` subspec is installed) and can also be used for GIF playback. The `DFImageView` doesn't override any of the `FLAnimatedImageView` methods so should get the same experience as when using the `FLAnimatedImageView` class directly. The only addition is a new `- (void)displayImage:(UIImage *)image` method that supports `DFAnimatedImage` objects and will automatically start GIF playback when passed an object of that class.
-
