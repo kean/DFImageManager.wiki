@@ -3,6 +3,7 @@ Welcome to the **DFImageManager Wiki** which contains guides and additional deve
 ## Getting Started
 
 * [API Documentation](http://cocoadocs.org/docsets/DFImageManager/)
+* [FAQ](https://github.com/kean/DFImageManager/wiki/FAQ)
 * [Changelog](https://github.com/kean/DFImageManager/releases)
 
 ## Guides
