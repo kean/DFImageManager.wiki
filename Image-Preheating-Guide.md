@@ -17,7 +17,7 @@ The most common way to display collections of images in iOS is a `UICollectionVi
 
 Collection view has a viewport (portion of the content that is visible on the screen) and two scroll directions (vertical and horizontal). In order to determine which images to preheat the `DFCollectionViewPreheatController` calculates a preheat window (`CGRect`) which is marginally larger than the viewport. It then asks collection view layout for the index paths of items in the preheat window.
 
-<img src="https://raw.githubusercontent.com/kean/DFImageManager/master/Wiki/Resources/preheat_window.png" width="200">
+<img src="https://cloud.githubusercontent.com/assets/1567433/6522209/53bb0e4e-c386-11e4-98f0-e00f1fe847cc.png" width="200">
 
 Preheat window gets updated when the user scrolls the content. Its only necessary to update preheat window if the change in content offset is significant. Whenever preheat window changes the preheat controller tells its delegate about the change and provides two arrays of index paths (for items that were added and removed from preheat window). The delegate is supposed to start preheating images for items at added index paths and stop preheating images for removed items.
 
