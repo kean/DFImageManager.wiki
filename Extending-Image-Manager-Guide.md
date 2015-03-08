@@ -25,3 +25,8 @@ For more info on customizing `DFURLImageFetcher` see [documentation](http://coco
 The `DFURLImageFetcher` class is built using [Foundation URL Loading System](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/URLLoadingSystem/URLLoadingSystem.html#//apple_ref/doc/uid/10000165-BCICJDHA). The URL loading system natively supports the http, https, file, ftp, and data protocols. It also allows clients to extend the number of the supported protocols and to provide their own implementation of natively supported protocols. This functionality is often used by libraries like [OHHTTPStubs](https://github.com/AliSoftware/OHHTTPStubs) that are designed to stub network requests for your unit tests.
 
 There are many existing tutorials on the web on how to implement and register your custom URL protocol (subclass of abstract `NSURLProtocol` class). There are no other steps required to make those protocols available in `DFURLImageFetcher`. However if you are using a `DFCompositeImageManager` you should also make sure that the URL scheme supported by your custom protocol is added to the supportedSchemes set of the `DFURLImageFetcher`. The set is used when `DFURLImageFetcher` determines whether is can handle image request (`DFImageRequest`) or not.
+
+# Using `DFProxyImageManager` to support additional resources
+
+The `DFProxyImageManager` is used to transform application-specific classes or protocols to the resources supported by the `DFImageManager`. The `DFImageManager` that the `DFProxyImageManager` was initialized with will always receive transformed resources.
+
