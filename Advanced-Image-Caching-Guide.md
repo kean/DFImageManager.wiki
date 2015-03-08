@@ -8,9 +8,9 @@ Preliminary: [Image Caching Guide](https://github.com/kean/DFImageManager/wiki/I
 
 Another thing you can do is remove all cached objects from the memory cache when the user leaves the current screen. That makes all the sense in many situations, chances are those images are not going to be needed on the other screens anyway.
 
-# Custom Revalidation Using `DFCompositeImageFetchOperation`
+# Custom Revalidation Using `DFImageFetchTask`
 
-Here is an example of how you may use `DFCompositeImageFetchOperation` to display cached image ignoring HTTP cache control and then immediately revalidate the image. You might use this behavior for displaying user avatars, for instance.
+Here is an example of how you may use `DFImageFetchTask` to display cached image ignoring HTTP cache control and then immediately revalidate the image. You might use this behavior for displaying user avatars, for instance.
 
 ```objective-c
 UIImageView *__weak weakSelf = self;
@@ -35,11 +35,11 @@ DFImageRequest *requestForcingRevalidation = [[DFImageRequest alloc] initWithRes
     options;
 })];
    
-DFCompositeImageFetchOperation *operation = [DFCompositeImageFetchOperation requestImageForRequests:@[ requestForCachedImage, requestForcingRevalidation ] handler:^(UIImage *image, NSDictionary *info, DFImageRequest *request) {
+DFImageFetchTask *task = [DFImageFetchTask requestImageForRequests:@[ requestForCachedImage, requestForcingRevalidation ] handler:^(UIImage *image, NSDictionary *info, DFImageRequest *request) {
     weakSelf.image = image;
 }];
 ```
 
 This behavior also works perfectly with `DFImageCache` expiration mechanism which prevents too frequent image revalidation.
 
-For more info on `DFCompositeImageFetchOperation ` and especially the way its completion handler works see `DFCompositeImageFetchOperation ` documentation.
+For more info on `DFImageFetchTask` and especially the way its completion handler works see `DFImageFetchTask` documentation.
