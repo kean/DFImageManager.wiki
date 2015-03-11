@@ -24,14 +24,14 @@ CGSize targetSize = ({
 NSURL *avatarURL = [NSURL URLWithString:@"http://...];
    
 DFImageRequest *requestForCachedImage = [[DFImageRequest alloc] initWithResource:avatarURL targetSize:targetSize contentMode:DFImageContentModeAspectFill options:({
-    DFURLImageRequestOptions *options = [DFURLImageRequestOptions new];
-    options.cachePolicy = NSURLRequestReturnCacheDataDontLoad;
+    DFImageRequestOptions *options = [DFImageRequestOptions new];
+    options.userInfo = @{ @"DFURLRequestCachePolicyKey" : @(NSURLRequestReturnCacheDataDontLoad) };
     options;
 })];
    
 DFImageRequest *requestForcingRevalidation = [[DFImageRequest alloc] initWithResource:avatarURL targetSize:targetSize contentMode:DFImageContentModeAspectFill options:({
-    DFURLImageRequestOptions *options = [DFURLImageRequestOptions new];
-    options.cachePolicy = NSURLRequestReloadIgnoringLocalCacheData;
+    DFImageRequestOptions *options = [DFImageRequestOptions new];
+    options.userInfo = @{ @"DFURLRequestCachePolicyKey" : @(NSURLRequestReloadIgnoringLocalCacheData) };
     options;
 })];
    
