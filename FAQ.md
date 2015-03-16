@@ -30,7 +30,7 @@ DFImageManager *imageManager = [[DFImageManager alloc] initWithConfiguration:[DF
 
 **References**
 
-1. [Original Question](https://github.com/kean/DFImageManager)
+1. [Original Question](https://github.com/kean/DFImageManager/issues/8)
 2. [RFC 7234. HTTP/1.1 Caching](https://tools.ietf.org/html/rfc7234)
 3. [URL Loading System Programming Guide. Understanding cache control.](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/URLLoadingSystem/Concepts/CachePolicies.html#//apple_ref/doc/uid/20001843-BAJEAIEE)
 4. [When NSURLSession caches responses](https://developer.apple.com/library/ios/documentation/Foundation/Reference/NSURLSessionDataDelegate_protocol/index.html#//apple_ref/occ/intfm/NSURLSessionDataDelegate/URLSession:dataTask:willCacheResponse:completionHandler:)
