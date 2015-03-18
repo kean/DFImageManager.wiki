@@ -23,20 +23,14 @@ Preheat window gets updated when the user scrolls the content. Its only necessar
 
 # Preheating in `DFImageManager`
 
-`<DFImageManagingCore>` protocol provides a set of self-explanatory methods for image preheating:
+`<DFImageManaging>` protocol provides a set of self-explanatory methods for image preheating:
 ```objective-c
 - (void)startPreheatingImagesForRequests:(NSArray /* DFImageRequest */ *)requests;
 - (void)stopPreheatingImagesForRequests:(NSArray /* DFImageRequest */ *)requests;
 - (void)stopPreheatingImageForAllRequests;
 ```
 
-As an alternative there is a set of convenience methods in `<DFImageManaging>` protocol:
-```objective-c
-- (void)startPreheatingImageForResources:(NSArray *)resources targetSize:(CGSize)targetSize contentMode:(DFImageContentMode)contentMode options:(DFImageRequestOptions *)options;
-- (void)stopPreheatingImagesForResources:(NSArray *)resources targetSize:(CGSize)targetSize contentMode:(DFImageContentMode)contentMode options:(DFImageRequestOptions *)options;
-```
-
-When the application starts preheating requests the image manager begins to fetch images, which are then processed and stored in caches. At any time during preheating and afterwards, the application can call `-requestImageForRequest:completion:` (or its "convenience" counterpart) and retrieve the image as soon as it is becomes available. The application is responsible to provide the same requests when preheating and when actually requesting the images or else the preheating might be either partially effective or not effective at all.
+When the application starts preheating requests the image manager begins to fetch images, which are then processed and stored in caches. At any time during preheating and afterwards, the application can call `-requestImageForRequest:completion:` and retrieve the image as soon as it is becomes available. The application is responsible to provide the same requests when preheating and when actually requesting the images or else the preheating might be either partially effective or not effective at all.
 
 `DFImageManager` does its best to guarantee that preheating requests never interfere with normal (non-preheating) requests. Preheating requests don't start executing until there are any non-preheating requests remaining. There is also a limit of concurrent preheating requests (while number of non-preheating concurrent requests is limited only by the `<DFURLFetcher>` implementation). 
 
