@@ -6,10 +6,6 @@ Welcome to the **DFImageManager Wiki** which contains guides and additional deve
 * [FAQ](https://github.com/kean/DFImageManager/wiki/FAQ)
 * [Changelog](https://github.com/kean/DFImageManager/releases)
 
-## Usage
-
-* [Basic Usage](https://github.com/kean/DFImageManager/wiki/Basic-Usage)
-
 ## Guides
 
 * [Image Caching Guide](https://github.com/kean/DFImageManager/wiki/Image-Caching-Guide)
