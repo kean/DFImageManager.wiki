@@ -25,7 +25,7 @@ The downside of `NSURLCache` is that its in-memory cache is not very useful beca
 
 `NSCache` is a `Foundation` class that provides in-memory caching. `DFImageManager` uses instance of `NSCache` class to store decompressed images.
 
-Starting with iOS 7 `NSCache` will no longer automatically remove cached objects unless you explicitly set either its `totalCostLimit` or `countLimit`. The total cost limit is more flexible than the count limit. However, it also requires clients to provide a reasonable cost with which to associate the cached objects, or else `NSCache` won't be able to remove cached objects properly.
+Starting with iOS 7 `NSCache` will no longer remove cached objects automatically unless you explicitly set either its `totalCostLimit` or `countLimit`. The total cost limit is more flexible than the count limit. However, it also requires clients to provide a reasonable cost with which to associate the cached objects, or else `NSCache` won't be able to remove cached objects properly.
 
 The obvious total cost limit is the number of bytes in memory that are available for caching. The total cost limit may be computed as a proportion of available memory:
 ```objective-c
