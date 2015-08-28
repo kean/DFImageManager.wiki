@@ -57,7 +57,7 @@ imageView.allowsGIFPlayback = NO;
 
 ##### <a name="gif_q03"></a>I use `-requestImageForResource:...` method to request a GIF, how do I display it?
 
-The `DFImageManager` will give you an instance of `DFAnimatedImage : UIImage` class for an image when request is complete. The `DFAnimatedImage` object represents a poster image for the underlying animated image. It is a regular `UIImage` that doesn't override any of the native `UIImage` behaviors and it can be used anywhere where a regular `UIImage` can be used.
+The image task will return an instance of `DFAnimatedImage : UIImage` class with a special `animatedImage` property. The `DFAnimatedImage` object represents a poster image for the underlying animated image. It is a regular `UIImage` that doesn't override any of the native `UIImage` behaviors and it can be used anywhere where a regular `UIImage` can be used.
 
 The underlying animated image is an instance of`FLAnimatedImage : NSObject` class that can be used for GIF playback in the `FLAnimatedImageView : UIImageView` object. To start playback set the `animatedImage` property of `FLAnimatedImageView`. For more info on `FLAnimatedImage` see [FLAnimatedImage](https://github.com/Flipboard/FLAnimatedImage) library.
 
