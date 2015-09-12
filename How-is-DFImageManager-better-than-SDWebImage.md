@@ -5,7 +5,7 @@
 - Has optional [FLAnimatedImage](https://github.com/Flipboard/FLAnimatedImage) integration which handles GIFs [much better](http://stackoverflow.com/questions/32173846/loading-a-big-gif-with-sdwebimage-caused-ios-app-crash-with-memory-error/32186557#32186557) than SDWebImage
 - Better designed API and implementation; core classes have 50% less SLOCs than SDWebImage
 - Has nullability annotations and works great with Swift
-- Battle-tested; covered with unit tests; no known issues
+- Covered with unit tests; no known issues
 - Image decompression and scaling in [a single step](https://github.com/kean/DFImageManager/issues/64)
 - watchOS support
 - Has a lot of advanced features, including advanced [preheating](https://github.com/kean/DFImageManager/wiki/Image-Preheating-Guide), [composite image managers](https://github.com/kean/DFImageManager#composing-image-managers)
