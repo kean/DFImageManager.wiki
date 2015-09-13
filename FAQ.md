@@ -2,7 +2,6 @@
 * [Is there some additional configuration needed to make the cache persist across app launches?](#cache_q01)
 
 #### GIF
-* [I don't want animated GIF support, how do I disable it?](#gif_q01)
 * [I don't want automatic animated GIF playback on a specific view, how do I disable it?](#gif_q02)
 * [I use `-requestImageForResource:...` method to request a GIF, how do I display it?](#gif_q03)
 
@@ -37,14 +36,6 @@ DFImageManager *imageManager = [[DFImageManager alloc] initWithConfiguration:[DF
 5. Beginners HTTP caching [guide #1](http://betterexplained.com/articles/how-to-optimize-your-site-with-http-caching/) and beginners HTTP caching [guide #2](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/http-caching?hl=en).
 
 ## GIF
-
-##### <a name="gif_q01"></a>I don't want animated GIF support, how do I disable it?
-
-Animated GIF support in `DFImageManager` is implemented as a [subspec](http://guides.cocoapods.org/syntax/podspec.html#subspec), which is installed by default. Modify your Podfile to include only `Core` subspec:
-
-```ruby
-pod 'DFImageManager/Core'
-```
 
 ##### <a name="gif_q02"></a>I don't want automatic animated GIF playback on a specific view, how do I disable it?
 
