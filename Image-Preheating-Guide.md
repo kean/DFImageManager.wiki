@@ -1,11 +1,11 @@
 # What is Preheating
 
-**Preheating** is one of the most effective ways to improve user experience in applications that display collections of images. Preheating is a way to anticipate user actions and fetch images that might soon appear on the display. Fetched items are stored in persistent and/or memory caches. 
+**Preheating** is one of the most effective ways to improve user experience in applications that display collections of images. Preheating is a way to anticipate user actions and load images that might soon appear on the display. Loaded images are stored in persistent and/or memory caches. 
 
 Efficient image preheating implementation should:
  1. Determine which images to preheat and when to stop preheating them
  2. Guarantee that preheat requests do not interfere with normal (non-preheating) requests
- 3. Reuse existing operations whenever possible
+ 3. Use a single load tasks for multiple equivalent requests 
  4. Implement caching properly
  5. Carefully manage system resources
 
