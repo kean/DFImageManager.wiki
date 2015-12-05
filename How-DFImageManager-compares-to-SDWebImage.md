@@ -8,4 +8,3 @@
 - Unit tested
 - Image decompression and scaling in [a single step](https://github.com/kean/DFImageManager/issues/64)
 - Has some advanced features, including advanced [preheating](https://github.com/kean/DFImageManager/wiki/Image-Preheating-Guide), [composite image managers](https://github.com/kean/DFImageManager#composing-image-managers)
-- ...
