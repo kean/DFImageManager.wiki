@@ -1,5 +1,5 @@
 - Uses [NSURLSession](https://www.objc.io/issues/5-ios7/from-nsurlconnection-to-nsurlsession/) instead of NSURLConnection which is getting deprecated in iOS 9
-- It's a [pipeline](https://github.com/kean/DFImageManager#design) that uses multiple dependencies which can be injected in runtime, it's easy to test and customize
+- It's a [pipeline](https://github.com/kean/DFImageManager#design) that uses dependency injection, it's easy to test and customize
 - Doesn't reinvent existing technologies (animated GIFs, caching)
 - Has optional [AFNetworking](https://github.com/AFNetworking/AFNetworking) integration via subspec; allows you to combine the power of both frameworks and not worry about managing two separate networking stacks
 - Has optional [FLAnimatedImage](https://github.com/Flipboard/FLAnimatedImage) integration which handles GIFs [much better](http://stackoverflow.com/questions/32173846/loading-a-big-gif-with-sdwebimage-caused-ios-app-crash-with-memory-error/32186557#32186557) than SDWebImage
